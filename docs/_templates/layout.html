@@ -1,5 +1,19 @@
 {% extends "!layout.html" %}
 
+{% block extrahead %}
+{{ super() }}
+<script>
+(function () {
+  if (window.location.hostname !== 'spinningup.qiwihui.com') return;
+  var s = document.createElement('script');
+  s.async = true;
+  s.crossOrigin = 'anonymous';
+  s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8935595858652656';
+  document.head.appendChild(s);
+})();
+</script>
+{% endblock %}
+
 {% block footer %}
 {{ super() }}
 <!-- Global site tag (gtag.js) - Google Analytics -->
@@ -11,9 +25,4 @@
   gtag('config', 'UA-46660488-7');
 </script>
 
-{% endblock %}
-
-{% block menu %}
-{{ super() }}
-<script data-ad-client="ca-pub-8935595858652656" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
 {% endblock %}
